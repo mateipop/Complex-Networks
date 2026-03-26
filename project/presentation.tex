@@ -1,0 +1,247 @@
+% !TEX root = presentation.tex
+\documentclass[aspectratio=169, 11pt]{beamer}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{colortbl}
+
+\setkeys{Gin}{keepaspectratio}
+
+%% Colours
+\definecolor{navyblue}{HTML}{0D2B55}
+\definecolor{teal}{HTML}{1C7293}
+\definecolor{lightblue}{HTML}{A8D5E2}
+\definecolor{offwhite}{HTML}{F4F6F8}
+\definecolor{orange}{HTML}{E86B2C}
+\definecolor{ngreen}{HTML}{4CAF50}
+\definecolor{nred}{HTML}{FF5722}
+
+%% Theme
+\usetheme{Madrid}
+\usecolortheme[named=navyblue]{structure}
+\setbeamercolor{frametitle}{fg=white, bg=navyblue}
+\setbeamercolor{block title}{fg=white, bg=teal}
+\setbeamercolor{block body}{fg=navyblue, bg=offwhite}
+\setbeamercolor{alerted text}{fg=orange}
+\setbeamercolor{footline}{fg=white, bg=navyblue}
+\setbeamerfont{frametitle}{size=\large, series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+
+\newcommand{\hl}[1]{\textcolor{orange}{\textbf{#1}}}
+
+%% ======================================================
+\begin{document}
+%% ======================================================
+
+%% Title
+{
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[navyblue] (current page.north west)
+      rectangle ([yshift=-0.38\paperheight] current page.north east);
+    \fill[teal] ([yshift=-0.38\paperheight] current page.north west)
+      rectangle ([yshift=-0.44\paperheight] current page.north east);
+  \end{tikzpicture}
+  \vspace{0.4cm}
+  \begin{center}
+    {\color{white}\LARGE\bfseries Complex Networks}\\[4pt]
+    {\color{lightblue}\large Part 1: Dataset Analysis}\\[6pt]
+    {\color{white}\rule{0.55\textwidth}{0.4pt}}\\[6pt]
+    {\color{blue}\texttt{INFECT-DUBLIN} \;--\; Proximity network}
+  \end{center}
+  \vspace{0.5cm}
+  \begin{center}
+    {\small Mezei Daniel, Grec Marc, Moldovan Mihai, Pop Matei \quad|\quad Babes-Bolyai University}
+  \end{center}
+\end{frame}
+}
+
+%% 1. Description
+\begin{frame}{1. Network Description}
+  \begin{columns}[c]
+    \column{0.38\textwidth}
+      \begin{block}{Network facts}
+        \begin{itemize}
+          \item \textbf{Nodes:} \hl{410} individuals
+          \item \textbf{Edges:} \hl{2{,}765} contacts
+          \item Undirected, fully connected
+          \item Source: \textit{Network Repository}
+        \end{itemize}
+      \end{block}
+      \vspace{6pt}
+      \small
+      Each edge = recorded face-to-face proximity between two people in Dublin.
+
+      
+    \column{0.58\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{results/viz_original.png}
+  \end{columns}
+\end{frame}
+
+%% 2. Properties
+\begin{frame}{2. Network Properties}
+  \centering\small
+  \renewcommand{\arraystretch}{1.35}
+  \begin{tabular}{lrrr}
+    \toprule
+    \textbf{Property}
+      & \textcolor{teal}{\textbf{Original}}
+      & \textcolor{ngreen}{\textbf{Random (ER)}}
+      & \textcolor{nred}{\textbf{Scale-Free (BA)}} \\
+    \midrule
+    Nodes / Edges             & 410 / 2{,}765 & 410 / 2{,}743 & 410 / 2{,}821 \\
+    \rowcolor{offwhite}
+    Min / Max degree          & 1 / 50        & 4 / 22        & 7 / 102       \\
+    Avg degree $\langle k\rangle$ & 13.49     & 13.38         & 13.76         \\
+    \rowcolor{offwhite}
+    Diameter                  & \hl{9}        & 4             & 4             \\
+    Avg path $\langle l\rangle$   & \hl{3.63} & 2.60          & 2.49          \\
+    \rowcolor{offwhite}
+    Avg clustering $\langle C\rangle$ & \hl{0.456} & 0.029   & 0.089         \\
+    Connected components      & 1             & 1             & 1             \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{8pt}
+  \begin{columns}[c]
+    \column{0.32\textwidth}\small\centering
+      Original: highest\\ diameter \& clustering
+    \column{0.32\textwidth}\small\centering
+      ER: uniform degree,\\low clustering
+    \column{0.32\textwidth}\small\centering
+      BA: extreme hubs\\(max degree 102)
+  \end{columns}
+\end{frame}
+
+%% 3. Visualization
+\begin{frame}{3. Network Visualizations \small(node size $\propto$ degree)}
+  \begin{columns}[c]
+    \column{0.33\textwidth}\centering
+      \includegraphics[width=\linewidth]{results/viz_original.png}\\[2pt]
+      {\small\textcolor{teal}{\textbf{Original}} -- clusters}
+    \column{0.33\textwidth}\centering
+      \includegraphics[width=\linewidth]{results/viz_random.png}\\[2pt]
+      {\small\textcolor{ngreen}{\textbf{Random}} -- uniform}
+    \column{0.33\textwidth}\centering
+      \includegraphics[width=\linewidth]{results/viz_scale-free.png}\\[2pt]
+      {\small\textcolor{nred}{\textbf{Scale-Free}} -- hubs}
+  \end{columns}
+\end{frame}
+
+%% 4. Distributions
+\begin{frame}{4. Distributions (degree, clustering, betweenness, components)}
+  \begin{columns}[c]
+    \column{0.34\textwidth}\centering
+      \includegraphics[width=\linewidth, height=0.76\textheight]{results/dist_original.png}\\
+      {\tiny\textcolor{teal}{\textbf{Original}}}
+    \column{0.34\textwidth}\centering
+      \includegraphics[width=\linewidth, height=0.76\textheight]{results/dist_random.png}\\
+      {\tiny\textcolor{ngreen}{\textbf{Random (ER)}}}
+    \column{0.34\textwidth}\centering
+      \includegraphics[width=\linewidth, height=0.76\textheight]{results/dist_scale-free.png}\\
+      {\tiny\textcolor{nred}{\textbf{Scale-Free (BA)}}}
+  \end{columns}
+\end{frame}
+%% plot cu distanta intre 2 noduri
+%% 4. Distributions
+\begin{frame}{4. Shortest Path Length Distribution}
+  \begin{columns}[c]
+    \column{0.65\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{results/shortest_path_dist.png}
+
+    \column{0.32\textwidth}
+      \begin{block}{Peak at 3--4 hops}
+        Most common separation between any two individuals.
+      \end{block}
+      \vspace{6pt}
+      \begin{block}{Avg path $\langle l \rangle = 3.63$}
+        Short paths despite having 410 nodes in the network.
+      \end{block}
+      \vspace{6pt}
+      \begin{block}{Diameter = 9}
+        Maximum number of hops between any two people.
+      \end{block}
+  \end{columns}
+\end{frame}
+%% 5. Important Nodes
+\begin{frame}{5. Most Important Nodes -- Original Network}
+  \small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{llll}
+    \toprule
+    \textbf{Measure} & \textbf{Top node} & \textbf{Value} & \textbf{Meaning} \\
+    \midrule
+    \rowcolor{offwhite}
+    Degree       & Node \hl{157} & 0.122 & Most direct contacts; super-spreader \\
+    Betweenness  & Node \hl{274} & 0.265 & Critical bridge between communities \\
+    \rowcolor{offwhite}
+    Closeness    & Node \hl{274} & 0.416 & Reaches all others fastest \\
+    Eigenvector  & Node \hl{286} & 0.207 & Embedded in high-degree neighbourhood \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{10pt}
+  \begin{alertblock}{Key insight}
+    Node \hl{274} bridges communities (high betweenness + closeness) --
+    most critical for disease containment.
+    Node \hl{157} is the highest-contact individual (super-spreader).
+  \end{alertblock}
+\end{frame}
+
+%% 6. Network Type
+\begin{frame}{6. Network Type}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+      \begin{alertblock}{\large Verdict: \textbf{Small-World} Network}
+        \begin{itemize}
+          \item $\langle C\rangle = 0.456$ vs $0.029$ (ER) $\Rightarrow$ \textbf{15.6$\times$ higher}
+          \item Short paths: $\langle l\rangle = 3.63$
+          \item Not a pure power-law $\Rightarrow$ not scale-free
+        \end{itemize}
+      \end{alertblock}
+      \vspace{6pt}
+      \small Tight local groups (family, colleagues) connected by bridge individuals -- classic small-world structure.
+
+    \column{0.48\textwidth}
+      \begin{block}{Comparison}
+        \small
+        \renewcommand{\arraystretch}{1.2}
+        \begin{tabular}{lcc}
+          \toprule
+          & \textbf{Random} & \textbf{Scale-Free} \\
+          \midrule
+          Clustering  & Low   & Low   \\
+          Path length & Short & Short \\
+          Hubs        & No    & Yes   \\
+          \midrule
+          \multicolumn{3}{l}{\textbf{infect-dublin}: high $C$, short $l$ $\Rightarrow$ \hl{small-world}} \\
+          \bottomrule
+        \end{tabular}
+      \end{block}
+  \end{columns}
+\end{frame}
+
+%% Thank you
+{
+\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[navyblue] (current page.south west) rectangle (current page.north east);
+  \end{tikzpicture}
+  \begin{center}
+    \vspace{2cm}
+    {\color{white}\LARGE\bfseries Thank you!}\\[12pt]
+    {\color{lightblue}\large Questions?}\\[24pt]
+    {\color{white}\small\texttt{infect-dublin} \;|\; Network Repository}\\[4pt]
+    {\color{lightblue}\small Python / NetworkX / Matplotlib}
+  \end{center}
+\end{frame}
+}
+
+\end{document}
